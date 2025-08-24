@@ -1,0 +1,465 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: #f8f9fa; /* Giữ màu nền tổng thể */
+    min-height: 100vh;
+    display: flex;
+}
+
+/* --- TOP HEADER BAR STYLES --- */
+.top-header-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0; /* Padding trên dưới 15px, padding ngang 0 (để main-content padding xử lý) */
+    margin-bottom: 25px; /* Khoảng cách với phần Welcome */
+    background: #ffffff; /* Nền trắng */
+    border-radius: 15px; /* Bo tròn tương tự các card */
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05); /* Bóng nhẹ */
+    color: #333;
+    padding-left: 25px; /* Đảm bảo padding ngang phù hợp với main-content */
+    padding-right: 25px;
+}
+
+.breadcrumb-container {
+    display: flex;
+    align-items: center;
+    font-size: 15px;
+    color: #6c757d;
+}
+
+.breadcrumb-item {
+    color: #495057; /* Màu đậm hơn cho item */
+    font-weight: 500;
+}
+
+.breadcrumb-separator {
+    margin: 0 8px;
+    color: #adb5bd;
+}
+
+.header-icons {
+    display: flex;
+    gap: 15px; /* Khoảng cách giữa các icon */
+}
+
+.icon-wrapper {
+    width: 38px; /* Kích thước cố định cho wrapper */
+    height: 38px; /* Kích thước cố định cho wrapper */
+    background: #e9ecef; /* Nền xám nhạt */
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+.icon-wrapper:hover {
+    background: #6c5ce7; /* Màu tím khi hover */
+    color: white;
+}
+
+.icon-wrapper i {
+    font-size: 18px; /* Kích thước icon */
+    color: #6c757d; /* Màu icon mặc định */
+}
+
+.icon-wrapper:hover i {
+    color: white; /* Màu icon khi hover */
+}
+
+/* --- SIDEBAR STYLES (Giữ nguyên hoặc điều chỉnh theo yêu cầu trước) --- */
+.sidebar {
+    width: 280px; /* Tăng chiều rộng sidebar */
+    background: linear-gradient(135deg, #6c5ce7 0%, #a29bfe 100%);
+    padding: 25px; /* Tăng padding */
+    position: fixed;
+    height: 100vh;
+    overflow-y: auto;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 35px; /* Tăng khoảng cách */
+    color: white;
+}
+
+.sidebar-header .icon {
+    font-size: 28px; /* Phóng to icon */
+    margin-right: 12px; /* Tăng khoảng cách */
+}
+
+.sidebar-title {
+    font-size: 20px; /* Phóng to tiêu đề */
+    font-weight: bold;
+}
+
+.sidebar-menu {
+    list-style: none;
+}
+
+.sidebar-menu li {
+    margin-bottom: 12px; /* Tăng khoảng cách giữa các mục */
+}
+
+.sidebar-menu a {
+    display: flex;
+    align-items: center;
+    color: rgba(255, 255, 255, 0.9);
+    text-decoration: none;
+    padding: 14px 18px; /* Tăng padding */
+    border-radius: 10px; /* Bo tròn hơn một chút */
+    transition: all 0.3s ease;
+    font-size: 17px; /* Tăng cỡ chữ */
+}
+
+.sidebar-menu a:hover,
+.sidebar-menu a.active {
+    background: rgba(255, 255, 255, 0.25); /* Nền hover rõ hơn */
+    color: white;
+}
+
+.sidebar-menu .icon {
+    margin-right: 15px; /* Tăng khoảng cách */
+    font-size: 18px; /* Phóng to icon */
+}
+
+.main-content {
+    flex: 1;
+    margin-left: 280px; /* Điều chỉnh margin-left để phù hợp với sidebar mới */
+    padding: 25px; /* Giữ padding tổng thể */
+}
+
+/* --- HEADER WELCOME STYLES (Đã chỉnh sửa để có màu gradient) --- */
+.header.white-frame-header { /* Sử dụng class mới để không ảnh hưởng .header chung nếu có */
+    background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); /* Áp dụng gradient mới */
+    border-radius: 15px; /* Bo tròn tương tự các card */
+    padding: 28px; /* Giữ padding */
+    margin-bottom: 25px; /* Giữ khoảng cách */
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1); /* Áp dụng box-shadow mới */
+}
+
+.header.white-frame-header h1 {
+    color: white; /* Đổi màu chữ thành trắng để nổi bật trên nền gradient */
+    font-size: 28px; /* Giữ nguyên kích thước */
+    text-shadow: none; /* Bỏ text-shadow */
+}
+
+/* --- DASHBOARD GRID AND CARD STYLES (Giữ nguyên hoặc điều chỉnh theo yêu cầu trước) --- */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px; /* Tăng khoảng cách giữa các card */
+    margin-bottom: 25px; /* Tăng khoảng cách */
+}
+
+.card {
+    background: white;
+    border-radius: 15px; /* Bo tròn hơn một chút */
+    padding: 25px; /* Tăng padding */
+    border: 1px solid #e9ecef;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    color: #333;
+    transition: box-shadow 0.3s ease;
+}
+
+.card:hover {
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.full-width-card {
+    grid-column: 1 / -1;
+}
+
+.card h3 {
+    margin-bottom: 20px; /* Tăng khoảng cách */
+    font-size: 20px; /* Phóng to tiêu đề card */
+    color: #2c3e50;
+}
+
+.chart-container {
+    height: 450px; /* Tăng chiều cao cho biểu đồ */
+    position: relative;
+}
+
+/* Sửa lại style cho Chart.js canvas */
+.chart-container canvas {
+    max-height: 100% !important;
+    max-width: 100% !important;
+}
+
+.file-upload-area {
+    border: 2px dashed #dee2e6;
+    border-radius: 10px; /* Bo tròn hơn một chút */
+    padding: 50px; /* Tăng padding */
+    text-align: center;
+    margin-bottom: 25px; /* Tăng khoảng cách */
+    transition: all 0.3s ease;
+    background: white;
+}
+
+.file-upload-area:hover,
+.file-upload-area.dragover {
+    border-color: #a8e6cf;
+    background: #f8f9fa;
+}
+
+.upload-icon {
+    font-size: 60px; /* Phóng to icon */
+    margin-bottom: 15px; /* Tăng khoảng cách */
+    color: #6c757d;
+}
+
+.upload-text {
+    margin-bottom: 20px; /* Tăng khoảng cách */
+    color: #6c757d;
+    font-size: 18px; /* Tăng cỡ chữ */
+}
+
+.file-input {
+    display: none;
+}
+
+.btn {
+    background: linear-gradient(45deg, #6c5ce7, #a29bfe);
+    color: white;
+    border: none;
+    padding: 12px 24px; /* Tăng padding */
+    border-radius: 8px; /* Bo tròn hơn một chút */
+    cursor: pointer;
+    font-size: 16px; /* Tăng cỡ chữ */
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(108, 92, 231, 0.3);
+}
+
+.btn-danger {
+    background: linear-gradient(45deg, #ff6b6b, #ee5a52);
+}
+
+.btn-danger:hover {
+    box-shadow: 0 4px 12px rgba(255, 107, 107, 0.3);
+}
+
+.btn-success {
+    background: linear-gradient(45deg, #51cf66, #40c057);
+}
+
+.btn-success:hover {
+    box-shadow: 0 4px 12px rgba(81, 207, 102, 0.3);
+}
+
+.input-group {
+    display: flex;
+    gap: 15px; /* Tăng khoảng cách */
+    margin-bottom: 25px; /* Tăng khoảng cách */
+}
+
+.input-field {
+    flex: 1;
+    padding: 14px; /* Tăng padding */
+    border: 1px solid #dee2e6;
+    border-radius: 8px; /* Bo tròn hơn một chút */
+    background: white;
+    color: #333;
+    font-size: 16px; /* Tăng cỡ chữ */
+    transition: border-color 0.3s ease;
+}
+
+.input-field::placeholder {
+    color: #6c757d;
+}
+
+.input-field:focus {
+    outline: none;
+    border-color: #6c5ce7;
+    box-shadow: 0 0 0 4px rgba(108, 92, 231, 0.15); /* Tăng kích thước shadow */
+}
+
+.control-buttons {
+    display: flex;
+    gap: 15px; /* Tăng khoảng cách */
+    margin-bottom: 25px; /* Tăng khoảng cách */
+    justify-content: center;
+}
+
+.processing-info {
+    background: rgba(255, 193, 7, 0.1);
+    border: 1px solid rgba(255, 193, 7, 0.3);
+    border-radius: 8px;
+    padding: 18px; /* Tăng padding */
+    margin-bottom: 25px; /* Tăng khoảng cách */
+    display: none;
+    color: #856404;
+    font-size: 16px; /* Tăng cỡ chữ */
+}
+
+.processing-info.show {
+    display: block;
+}
+
+.link-list {
+    max-height: 450px; /* Tăng chiều cao danh sách */
+    overflow-y: auto;
+}
+
+.link-item {
+    display: flex;
+    align-items: center;
+    padding: 18px; /* Tăng padding */
+    background: white;
+    border-radius: 10px; /* Bo tròn hơn một chút */
+    margin-bottom: 12px; /* Tăng khoảng cách */
+    border: 1px solid #e9ecef;
+    transition: all 0.3s ease;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.link-item:hover {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transform: translateY(-1px);
+}
+
+.link-checkbox {
+    width: 20px; /* Phóng to checkbox */
+    height: 20px; /* Phóng to checkbox */
+    margin-right: 18px; /* Tăng khoảng cách */
+    cursor: pointer;
+    accent-color: #6c5ce7;
+}
+
+.link-url {
+    flex: 1;
+    color: #007bff;
+    text-decoration: none;
+    word-break: break-all;
+    margin-right: 18px; /* Tăng khoảng cách */
+    font-size: 16px; /* Tăng cỡ chữ */
+}
+
+.link-url:hover {
+    text-decoration: underline;
+}
+
+.link-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px; /* Tăng khoảng cách */
+}
+
+.delete-btn {
+    background: #ff6b6b;
+    color: white;
+    border: none;
+    width: 36px; /* Phóng to nút xóa */
+    height: 36px; /* Phóng to nút xóa */
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px; /* Phóng to icon xóa */
+    transition: all 0.3s ease;
+}
+
+.delete-btn:hover {
+    background: #ff5252;
+    transform: scale(1.1);
+}
+
+.link-status {
+    padding: 6px 15px; /* Tăng padding */
+    border-radius: 15px; /* Bo tròn hơn một chút */
+    font-size: 14px; /* Tăng cỡ chữ */
+    font-weight: 500;
+    min-width: 90px; /* Tăng chiều rộng tối thiểu */
+    text-align: center;
+}
+
+.status-pending {
+    background: rgba(255, 193, 7, 0.1);
+    color: #856404;
+    border: 1px solid rgba(255, 193, 7, 0.3);
+}
+
+.status-processing {
+    background: rgba(33, 150, 243, 0.1);
+    color: #1976d2;
+    border: 1px solid rgba(33, 150, 243, 0.3);
+    animation: pulse 2s infinite;
+}
+
+.status-success {
+    background: rgba(76, 175, 80, 0.1);
+    color: #388e3c;
+    border: 1px solid rgba(76, 175, 80, 0.3);
+}
+
+.status-error {
+    background: rgba(244, 67, 54, 0.1);
+    color: #d32f2f;
+    border: 1px solid rgba(244, 67, 54, 0.3);
+}
+
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.5; }
+    100% { opacity: 1; }
+}
+
+.recent-links {
+    max-height: 350px; /* Tăng chiều cao lịch sử gần đây */
+    overflow-y: auto;
+}
+
+.recent-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px; /* Tăng padding */
+    background: white;
+    border-radius: 10px; /* Bo tròn hơn một chút */
+    margin-bottom: 12px; /* Tăng khoảng cách */
+    border: 1px solid #e9ecef;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+}
+
+.recent-item:hover {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transform: translateY(-1px);
+}
+
+.recent-time {
+    font-size: 14px; /* Tăng cỡ chữ */
+    color: #6c757d;
+    margin-top: 5px;
+}
+
+.bottom-controls {
+    display: flex;
+    gap: 15px; /* Tăng khoảng cách */
+    justify-content: center;
+    margin-top: 25px; /* Tăng khoảng cách */
+}
+
+.empty-state {
+    text-align: center;
+    color: #6c757d;
+    padding: 50px; /* Tăng padding */
+    font-style: italic;
+    background: white;
+    border-radius: 10px; /* Bo tròn hơn một chút */
+    border: 1px solid #e9ecef;
+}

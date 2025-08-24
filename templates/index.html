@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AIVA CHATBOT - Student Dashboard</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="profile-avatar">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <h2>EDUCATION</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="/" class="nav-item active"><i class="fas fa-home"></i> <span>Home</span></a></li>
+                    <li><a href="/web_scarching.html" class="nav-item"><i class="fas fa-gamepad"></i> <span>Web Scraping</span></a></li>
+                    <li><a href="#" class="nav-item"><i class="fas fa-users"></i> <span>My Classes</span></a></li>
+                    <li><a href="#" class="nav-item"><i class="fas fa-house-user"></i> <span>My Rooms</span></a></li>
+                    <li><a href="#" class="nav-item"><i class="fas fa-chart-bar"></i> <span>Analysis</span></a></li>
+                    <li><a href="#" class="nav-item"><i class="fas fa-address-book"></i> <span>Contacts</span></a></li>
+                </ul>
+                <ul class="bottom-nav">
+                    <li><a href="#" class="nav-item"><i class="fas fa-cog"></i> <span>Settings</span></a></li>
+                    <li><a href="#" class="nav-item"><i class="fas fa-sign-out-alt"></i> <span>Logout</span></a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content-dashboard">
+            <header class="top-header-bar">
+                <div class="breadcrumb-container">
+                    <span class="breadcrumb-item">Home</span>
+                    <span class="breadcrumb-separator">></span>
+                    <span class="breadcrumb-item">...</span>
+                </div>
+                <div class="header-icons">
+                    <div class="icon-wrapper"><i class="fas fa-bell"></i></div>
+                    <div class="icon-wrapper"><i class="fas fa-envelope"></i></div>
+                    <div class="icon-wrapper"><i class="fas fa-cog"></i></div>
+                </div>
+            </header>
+
+            <section class="welcome-section">
+                <div class="welcome-content">
+                    <h1>Welcome back, Dealine!</h1>
+                </div>
+                <div class="welcome-illustration">
+                </div>
+            </section>
+
+            <section class="file-upload-section-bottom">
+                <div class="file-upload-dashboard-section">
+                    <h2 style="text-align: center; margin-bottom: 30px; color: #333; font-size: 1.8em;">
+                        <i class="fas fa-database"></i> Select Data Source
+                    </h2>
+
+                    <div class="data-source-container" id="dataSourceContainer">
+                        <div class="data-source-option minio">
+                            <h3><i class="fas fa-cloud-download-alt"></i> Scrape Content from MinIO</h3>
+                            <div class="file-drop-zone" id="folderSelectZone">
+                                <i class="fas fa-folder-open" style="font-size: 2em; color: #007bff; margin-bottom: 10px;"></i>
+                                <p>Select folder from MinIO to scrape content</p>
+                              <select id="minioFolderSelect" class="select2-hidden-accessible" style="width: 100%;">
+                                 <option value="">-- Select folder --</option>
+                                </select>
+                                <button class="choose-file-button" id="loadFolderButton">
+                                    <i class="fas fa-sync-alt"></i> Load Folder List
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="data-source-option upload" id="uploadOption">
+                            <h3><i class="fas fa-cloud-upload-alt"></i> Upload New Files</h3>
+                            <div class="file-drop-zone" id="fileDropZone">
+                                <i class="fas fa-file-upload" style="font-size: 2em; color: #28a745; margin-bottom: 10px;"></i>
+                                <p>Drag and drop files or folders here</p>
+                                <small style="color: #999; margin-bottom: 15px;">Supported: PDF, PPTX, DOCX</small>
+
+                                <input type="file" id="fileInput" accept=".pdf,.pptx,.docx" multiple style="display: none;">
+
+                                <input type="file" id="folderInput" webkitdirectory directory style="display: none;">
+
+                                <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+                                    <button class="choose-file-button" id="chooseFileButton">
+                                        <i class="fas fa-file"></i> Choose File
+                                    </button>
+                                    <button class="choose-file-button" id="chooseFolderButton">
+                                        <i class="fas fa-folder"></i> Choose Folder
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                       <div class="data-source-option metadata" id="metadataPreviewBox" style="display: none;">
+                            <h3><i class="fas fa-tags"></i> Inferred Metadata</h3>
+
+                            <div id="folderInfoBox" style="display: none; margin-bottom: 15px; padding: 10px; background: #f8f9fa; border-radius: 8px; border-left: 4px solid #007bff;">
+                                <p><strong>Folder:</strong> <span id="folderName">--</span></p>
+                                <p><strong>Total Files:</strong> <span id="totalFiles">--</span></p>
+                                <p><strong>Current File:</strong> <span id="currentFileIndex">--</span> / <span id="totalFilesDisplay">--</span></p>
+                            </div>
+
+                            <div class="metadata-preview-content" id="metadataContentBox">
+                                <p><strong>File Name:</strong> <span id="metaFilename">--</span></p>
+                                <p><strong>Pages:</strong> <span id="metaPages">--</span></p>
+                                <p><strong>Subject:</strong> <span id="metaSubject">--</span></p>
+                                <p><strong>Document Type:</strong> <span id="metaType">--</span></p>
+                                <p><strong>Level:</strong> <span id="metaLevel">--</span></p>
+                            </div>
+
+                            <div style="margin-top: 15px; text-align: center;">
+                                <div id="folderNavigationButtons" style="display: none; margin-bottom: 15px;">
+                                    <button class="choose-file-button" id="prevFileBtn" style="background-color: #6c757d; border-color: #6c757d; margin-right: 10px;">
+                                        <i class="fas fa-chevron-left"></i> Previous File
+                                    </button>
+                                    <button class="choose-file-button" id="nextFileBtn" style="background-color: #6c757d; border-color: #6c757d;">
+                                        <i class="fas fa-chevron-right"></i> Next File
+                                    </button>
+                                </div>
+
+                                <button class="choose-file-button" id="saveToMinioBtn" onclick="saveToMinio()" style="display: none; margin-right: 10px; background-color: #28a745; border-color: #28a745;">
+                                    <i class="fas fa-save"></i> Save to MinIO
+                                </button>
+
+                                <button class="choose-file-button" id="saveAllToMinioBtn" style="display: none; margin-right: 10px; background-color: #17a2b8; border-color: #17a2b8;">
+                                    <i class="fas fa-save"></i> Save All to MinIO
+                                </button>
+
+                                <button class="choose-file-button btn-reset-upload" onclick="resetUpload()">
+                                    <i class="fas fa-undo"></i> Choose Another File
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="processing-section">
+                        <h4><i class="fas fa-rocket"></i> Start Data Processing</h4>
+                        <button id="startProcessingBtn" style="display: none;">
+                            <i class="fas fa-play"></i> Extract → Chunking → Embedding → Save DB
+                        </button>
+
+                    </div>
+                </div>
+            </section>
+
+            <section class="file-upload-section-bottom" id="processingSection" style="display: none;">
+                <div class="file-upload-dashboard-section">
+                    <h3><i class="fas fa-chart-line"></i> Processing data in vector db</h3>
+
+                    <div class="progress-container">
+                        <div class="progress-steps-horizontal">
+                            <div class="progress-step-box pending" id="stepBox1">
+                                <i class="fas fa-download step-icon"></i>
+                                <div class="step-title">Load data</div>
+                                <div class="step-description">Pending...</div>
+                            </div>
+
+                            <div class="progress-arrow" id="arrow1"></div>
+
+                            <div class="progress-step-box pending" id="stepBox2">
+                                <i class="fas fa-file-alt step-icon"></i>
+                                <div class="step-title">Data Extraction</div>
+                                <div class="step-description">Pending...</div>
+                            </div>
+
+                            <div class="progress-arrow" id="arrow2"></div>
+
+                            <div class="progress-step-box pending" id="stepBox3">
+                                <i class="fas fa-cut step-icon"></i>
+                                <div class="step-title">Chunking</div>
+                                <div class="step-description">Pending...</div>
+                            </div>
+
+                            <div class="progress-arrow" id="arrow3"></div>
+
+                            <div class="progress-step-box pending" id="stepBox4">
+                                <i class="fas fa-brain step-icon"></i>
+                                <div class="step-title">Embedding</div>
+                                <div class="step-description">Pending...</div>
+                            </div>
+
+                            <div class="progress-arrow" id="arrow4"></div>
+
+                            <div class="progress-step-box pending" id="stepBox5">
+                                <i class="fas fa-database step-icon"></i>
+                                <div class="step-title">Save MongoDB</div>
+                                <div class="step-description">Pending...</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="processingResults" class="metadata-cards-container">
+                        <div id="sourceStatus" style="margin-bottom: 15px; padding: 15px; background: #e3f2fd; border-radius: 8px; display: none; border-left: 4px solid #2196f3;">
+                            <strong><i class="fas fa-info-circle"></i> Data Source:</strong> <span id="sourceInfo"></span>
+                        </div>
+
+                        <div id="defaultMessage">
+                            <p class="placeholder-text-upload-area">
+                                <i class="fas fa-hand-point-up" style="font-size: 2em; color: #ccc; margin-bottom: 10px; display: block;"></i>
+                                Please select a data source to begin processing.
+                            </p>
+                        </div>
+
+                        <div id="finalResults" style="display: none;">
+                            <i class="fas fa-check-circle" style="font-size: 1.2em; margin-right: 10px;"></i>
+                            <strong>Completed!</strong>
+                            <div id="finalResultsContent" style="margin-top: 15px;"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="/static/js/script.js"></script>
+     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+</body>
+</html>

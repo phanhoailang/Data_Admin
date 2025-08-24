@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <link rel="stylesheet" href="/static/css/web-scarching.css">
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <title>Web Scraper </title>
+</head>
+<body>
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <div class="icon">🎓</div>
+            <div class="sidebar-title">EDUMATE AI AGENT</div>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="#" class="active"><span class="icon">🏠</span> Home</a></li>
+           <li><a href="/web-scarching.html" class="nav-item"> <span class="icon">📚</span><span>Web Scraping</span></a></li>
+            <li><a href="#"><span class="icon">📚</span> My Classes</a></li>
+            <li><a href="#"><span class="icon">🏠</span> My Rooms</a></li>
+            <li><a href="#"><span class="icon">📊</span> Analysis</a></li>
+            <li><a href="#"><span class="icon">📞</span> Contacts</a></li>
+        </ul>
+        <div style="position: absolute; bottom: 20px; width: 100%;">
+            <ul class="sidebar-menu">
+                <li><a href="#"><span class="icon">⚙️</span> Settings</a></li>
+                <li><a href="#"><span class="icon">🚪</span> Logout</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="main-content">
+
+         <header class="top-header-bar">
+            <div class="breadcrumb-container">
+                <span class="breadcrumb-item">Home</span>
+                <span class="breadcrumb-separator">></span>
+                <span class="breadcrumb-item">...</span>
+            </div>
+            <div class="header-icons">
+                <div class="icon-wrapper"><i class="fas fa-bell"></i></div>
+                <div class="icon-wrapper"><i class="fas fa-envelope"></i></div>
+                <div class="icon-wrapper"><i class="fas fa-cog"></i></div>
+            </div>
+        </header>
+        <div class="header white-frame-header">
+            <h1>Welcome back, Dealine!</h1>
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="card">
+                <h3>📊 Subject Statistics Chart</h3>
+                <div class="chart-container">
+                    <canvas id="pieChart"></canvas>
+                </div>
+            </div>
+            <div class="card">
+                <h3>📊 Number of Scraped Websites by Subject and Level</h3>
+                <div class="chart-container">
+                    <canvas id="barChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="card full-width-card">
+            <h3>📁 Upload URL List File</h3>
+            <div class="file-upload-area" id="fileUploadArea">
+                <div class="upload-icon">📁</div>
+                <div class="upload-text">Drag and drop your file here or click to select</div>
+                <input type="file" class="file-input" id="fileInput" accept=".txt,.json,.md">
+                <button class="btn" onclick="document.getElementById('fileInput').click()">Choose File</button>
+            </div>
+
+            <div class="input-group">
+                <input type="text" class="input-field" id="singleUrl" placeholder="Enter URL to add to list">
+                <button class="btn" onclick="addSingleUrl()">Add URL</button>
+            </div>
+        </div>
+        <br>
+        <div class="card full-width-card">
+            <h3>📋 Uploaded URL List</h3>
+            <div class="control-buttons">
+                <button class="btn" onclick="selectAll()">Select All</button>
+            </div>
+
+            <div class="processing-info" id="processingInfo">
+                <strong>Processing...</strong>
+                <div id="processStatus">Processed: 0, Success: 0, Error: 0</div>
+            </div>
+
+            <div class="link-list" id="linkList">
+                <div class="empty-state">
+                    No URLs uploaded yet
+                </div>
+            </div>
+
+            <div class="bottom-controls" id="bottomControls" style="display: none;">
+                <button class="btn btn-danger" onclick="deleteSelected()">Delete Selected</button>
+                <button class="btn btn-success" onclick="processSelected()">Process Selected</button>
+            </div>
+        </div>
+        <br>
+        <div class="card full-width-card">
+            <h3>🕒 Recent Scraping History</h3>
+            <div class="recent-links" id="recentLinks">
+                <div class="recent-item">
+                    <div>
+                        <div>https://loigiaihay.com</div>
+                        <div class="recent-time">2 minutes ago</div>
+                    </div>
+                    <div class="status-success">Success</div>
+                </div>
+                <div class="recent-item">
+                    <div>
+                        <div>https://vietjack.com</div>
+                        <div class="recent-time">5 minutes ago</div>
+                    </div>
+                    <div class="status-error">Error</div>
+                </div>
+                <div class="recent-item">
+                    <div>
+                        <div>https://vndoc.com</div>
+                        <div class="recent-time">10 minutes ago</div>
+                    </div>
+                    <div class="status-success">Success</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+<script src="/static/js/web-scarching.js"></script>
+</html>
